@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuralChat — Create Account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --card: #111118;
+            --border: #2a2a3d;
+            --text: #e8e8f0;
+            --muted: #8888aa;
+            --accent: #7c6af7;
+            --accent-light: #9d8fff;
+            --accent-glow: rgba(124, 106, 247, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bg-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.12; }
+        .orb1 { width: 500px; height: 500px; background: #a78bfa; bottom: -200px; right: -100px; }
+        .orb2 { width: 300px; height: 300px; background: var(--accent); top: -100px; left: 100px; }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            width: 400px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+        }
+
+        .card-header { text-align: center; margin-bottom: 28px; }
+
+        .logo {
+            width: 56px; height: 56px;
+            background: linear-gradient(135deg, var(--accent), #a78bfa);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px;
+            margin: 0 auto 16px;
+            box-shadow: 0 0 40px var(--accent-glow);
+        }
+
+        h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.5px; background: linear-gradient(135deg, var(--text), var(--accent-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; }
+        .subtitle { font-size: 13px; color: var(--muted); }
+
+        .form-group { margin-bottom: 14px; }
+
+        label { display: block; font-size: 12px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 7px; }
+
+        input {
+            width: 100%;
+            background: #0a0a0f;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 11px 14px;
+            color: var(--text);
+            font-family: 'Sora', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+        input::placeholder { color: #444460; }
+
+        .field-error { font-size: 11px; color: #ff4d6d; margin-top: 5px; }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, var(--accent), #a78bfa);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-family: 'Sora', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px var(--accent-glow); }
+
+        .card-footer { text-align: center; margin-top: 20px; font-size: 13px; color: var(--muted); }
+        .card-footer a { color: var(--accent-light); text-decoration: none; font-weight: 500; }
+        .card-footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="bg-orb orb1"></div>
+    <div class="bg-orb orb2"></div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="logo">🧠</div>
+            <h1>Create account</h1>
+            <p class="subtitle">Join NeuralChat and start chatting</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                <input
+                    type="{{ field.field.widget.input_type }}"
+                    name="{{ field.html_name }}"
+                    placeholder="{{ field.label }}"
+                    {% if field.value %}value="{{ field.value }}"{% endif %}
+                >
+                {% for error in field.errors %}
+                <div class="field-error">{{ error }}</div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="submit-btn">Create Account →</button>
+        </form>
+
+        <div class="card-footer">
+            Already have an account? <a href="{% url 'login' %}">Sign in</a>
+        </div>
+    </div>
+</body>
+</html>
